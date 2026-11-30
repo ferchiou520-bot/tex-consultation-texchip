@@ -3269,3 +3269,61 @@ E-Mail : \${jn.trim()}\`,Iu=\`https://wa.me/21654306544?text=\${encodeURICompone
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 </body>
 </html>
+<!-- TEXCHIP LANGUES FR / EN / IT / DE -->
+<style>
+#texchip-lang{position:fixed;top:10px;right:10px;z-index:99999;display:flex;gap:4px;background:#0a1a3a;padding:5px;border-radius:999px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+#texchip-lang button{border:0;border-radius:999px;padding:7px 11px;font-weight:900;font-size:13px;cursor:pointer;background:transparent;color:#fff}
+#texchip-lang button.active{background:#fff;color:#0a1a3a}
+</style>
+<div id="texchip-lang">
+<button data-lang="fr" class="active">FR</button>
+<button data-lang="en">EN</button>
+<button data-lang="it">IT</button>
+<button data-lang="de">DE</button>
+</div>
+<script>
+(function(){
+var D={
+"Accueil":{"en":"Home","it":"Home","de":"Start"},
+"Publicités":{"en":"Ads","it":"Pubblicità","de":"Werbung"},
+"Tests et Analyses":{"en":"Tests & Analysis","it":"Test e Analisi","de":"Tests & Analysen"},
+"Vidéos":{"en":"Videos","it":"Video","de":"Videos"},
+"La Prova - Italie":{"en":"La Prova - Italy","it":"La Prova - Italia","de":"La Prova - Italien"},
+"Sécurité Authentique":{"en":"Authentic Security","it":"Sicurezza Autentica","de":"Authentische Sicherheit"},
+"UHF + Appareils":{"en":"UHF + Devices","it":"UHF + Dispositivi","de":"UHF + Geräte"},
+"Contact":{"en":"Contact","it":"Contatto","de":"Kontakt"},
+"Demander un devis":{"en":"Request a quote","it":"Richiedi un preventivo","de":"Angebot anfordern"},
+"Devis":{"en":"Quote","it":"Preventivo","de":"Angebot"},
+"Un scan. Toute la preuve.":{"en":"One scan. All the proof.","it":"Una scansione. Tutta la prova.","de":"Ein Scan. Der ganze Beweis."},
+"Pour les usines, les marques et les clients finaux.":{"en":"For factories, brands and end customers.","it":"Per fabbriche, marchi e clienti finali.","de":"Für Fabriken, Marken und Endkunden."},
+"Parler à TEX CONSULTATION":{"en":"Talk to TEX CONSULTATION","it":"Parla con TEX CONSULTATION","de":"Mit TEX CONSULTATION sprechen"},
+"Authentique":{"en":"Authentic","it":"Autentico","de":"Authentisch"},
+"Traçable":{"en":"Traceable","it":"Tracciabile","de":"Rückverfolgbar"},
+"Lavable":{"en":"Washable","it":"Lavabile","de":"Waschbar"},
+"Résiste à 90 °C":{"en":"Resists 90 °C","it":"Resiste a 90 °C","de":"Beständig bis 90 °C"},
+"200 lavages testés":{"en":"200 washes tested","it":"200 lavaggi testati","de":"200 Wäschen getestet"},
+"Scan en lot de 500":{"en":"Batch scan of 500","it":"Scansione in lotto di 500","de":"Stapelscan von 500"},
+"Comment savoir si votre jean est vrai ?":{"en":"How do you know if your jeans are real?","it":"Come sapere se i tuoi jeans sono veri?","de":"Woran erkennt man, ob die Jeans echt ist?"}
+};
+var cur='fr';
+function apply(){
+document.querySelectorAll('#texchip-lang button').forEach(function(b){b.classList.toggle('active',b.dataset.lang===cur)});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var nodes=[];var n;while(n=w.nextNode()){nodes.push(n);}
+nodes.forEach(function(t){
+var p=t.parentElement;if(!p)return;if(p.closest('#texchip-lang'))return;
+if(!t.nodeValue||!t.nodeValue.trim())return;
+if(!t._fr){t._fr=t.nodeValue;}
+var fr=t._fr.trim();
+if(cur==='fr'){t.nodeValue=t._fr;return;}
+for(var k in D){if(fr===k){t.nodeValue=t._fr.replace(k,D[k][cur]);return;}}
+});
+}
+document.querySelectorAll('#texchip-lang button').forEach(function(b){
+b.onclick=function(){cur=b.dataset.lang;apply();};
+});
+var obs=new MutationObserver(function(){apply();});
+obs.observe(document.body,{childList:true,subtree:true});
+setTimeout(apply,800);setTimeout(apply,2000);
+})();
+</script>
